@@ -1,55 +1,164 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mohd Kamleen — Industrial Software Engineer</title>
-<style>
-*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:#090a12;color:#f6f5ff;font:16px Arial,sans-serif}main,header,footer{width:min(1160px,89%);margin:auto}a{color:inherit;text-decoration:none}header,nav,.btn,.actions,.social,footer{display:flex;align-items:center}header,footer{justify-content:space-between;padding:23px 0}header,section,footer{border-bottom:1px solid #292939}nav{gap:34px;font-size:14px;font-weight:600}.brand{font:bold 30px Arial;letter-spacing:-3px}.accent,nav a:hover,.social a:hover{color:#b69aff}.btn{justify-content:center;gap:17px;padding:15px 22px;border:1.5px solid;border-radius:9px;font-size:15px;font-weight:bold}.dark{background:#b69aff;color:#100b1e;border-color:#b69aff}.btn:hover{background:#d6c7ff;color:#100b1e;border-color:#d6c7ff}header .btn{padding:11px 18px}.hero{display:grid;grid-template-columns:50% 50%;align-items:center;padding:42px 0 54px}.label,small,time{font: bold 13px Consolas,monospace;letter-spacing:1px;text-transform:uppercase}.label{display:flex;align-items:center;gap:12px}.label:before{content:'';width:30px;height:3px;background:#a687ff}h1{font-size:clamp(78px,8.5vw,124px);line-height:.91;letter-spacing:-.078em;margin:26px 0}p{color:#c1c1d3;line-height:1.65;margin:12px 0}.hero p{max-width:510px;font-size:18px}.actions,.social{gap:14px;margin-top:30px}.social{font-size:14px;gap:22px}.social span{border-left:1px solid #424252;padding-left:20px;color:#adaec6}.art{width:100%;height:auto;mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 10%,#000 92%,transparent);mask-composite:intersect}section{padding:72px 0}h2{font-size:clamp(40px,5vw,68px);letter-spacing:-.065em;margin:17px 0 36px}h3{font-size:25px;letter-spacing:-1px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}article{padding:28px;border:1px solid #303043;border-radius:15px;background:#12131f}small,time{color:#c1a9ff}article:nth-child(1){background:#1c1830}article:nth-child(2){background:#131e30}.row{display:grid;grid-template-columns:29% 1fr;border-top:1px solid #292939;padding:23px 0;align-items:baseline}.row p{margin:5px 0}.row h3{margin:0 0 6px}.row b{font-size:18px}#contact a{font-size:clamp(21px,4vw,48px);letter-spacing:-.04em;text-decoration:underline;text-decoration-color:#a687ff;text-underline-offset:9px}
-@media(max-width:850px){nav{gap:14px}.hero{grid-template-columns:1fr}.art{max-width:460px;margin:30px auto 0}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:12px}}@media(max-width:650px){header{flex-wrap:wrap;gap:22px}nav{order:3;width:100%;justify-content:space-between;font-size:13px;gap:5px}.hero,section{padding:44px 0}h1{font-size:19vw}.hero p{font-size:17px}.social{flex-wrap:wrap;gap:12px}.social span{padding:0;border:0;width:100%}.btn{padding:13px;font-size:14px}.label{font-size:12px}article{padding:21px}}
-strong{color:#f6f5ff}.label{color:#c5b1ff}::selection{background:#594396;color:white}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.grid article:last-child:nth-child(odd){grid-column:1/-1}.label{line-height:1.5}article small{line-height:1.6}.grid article:has(.project-link){display:flex;flex-direction:column}.project-link{margin-top:auto;align-self:flex-start;padding-top:8px;color:#c1a9ff;font-weight:bold;text-decoration:underline;text-underline-offset:4px}.project-link:hover,.project-link:focus-visible{color:white}</style></head><body id="top">
-<header><a class="brand" href="#top">MK<span class="accent">.</span></a><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a></nav><a class="btn dark" href="#contact">Let’s talk ↗</a></header>
-<main><div id="about"><section class="hero"><div><div class="label">Industrial Software Engineer</div><h1>Mohd<br>Kamleen<span class="accent">.</span></h1>
-<p>I’m an industrial software engineer with <strong>3+ years of experience</strong> in software development and a B.Tech in Computer Science and Engineering.</p>
-<p>I build desktop and web applications with <strong>C#/.NET</strong> and the <strong>MERN stack</strong>. On the factory floor, I use <strong>LabVIEW</strong> to test sensors, connect software to PLCs and build real-time Andon dashboards that show operators where production has stopped.</p>
-<div class="actions"><a href="#projects" class="btn dark">View projects ↓</a><a class="btn" href="mailto:kamleenmohd@gmail.com">Contact me ↗</a></div>
-<div class="social"><a href="https://github.com/mohdkamleen">GitHub ↗</a><a href="https://linkedin.com/in/mohd-kamleen-186797195">LinkedIn ↗</a><span>Ghaziabad, India</span></div></div>
-<img class="art" src="workspace.png" width="1254" height="1254" alt="Developer workstation with dual monitors and a violet-lit keyboard"></section>
-<section id="skills"><div class="label">01 / Skills</div><h2>Technical toolkit<span class="accent">.</span></h2>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohd Kamleen — Industrial Software Engineer</title>
+<meta name="description" content="Mohd Kamleen, industrial software engineer in Delhi NCR. Explore 20 projects in automation, LabVIEW, C#/.NET and full-stack web development.">
+<meta name="theme-color" content="#090909">
+<link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.css">
+<script src="portfolio.js" defer></script>
+<script defer src="three.min.js"></script>
+<script defer src="robot.js"></script></head>
+<body id="top">
+<div class="ambient" aria-hidden="true"></div><div class="track" aria-hidden="true"><i></i></div>
+<header><div class="wrap bar">
+<a class="logo" href="#top" aria-label="Mohd Kamleen home"><svg width="52" height="30" viewBox="0 0 52 30" aria-hidden="true"><path fill="currentColor" d="M0 28 7 2h6l4 13L28 2h7l-7 26h-7l4-14-10 11-4-11-4 14Z"/><path fill="#ff602c" d="M31 18 44 2h8L39 18l7 10h-9Z"/></svg></a>
+<nav id="nav"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+<button class="tour" type="button" aria-label="Play auto-scroll" title="Play auto-scroll" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2L14 8 4 14Z"/></svg><span>Auto-scroll</span></button>
+<a class="talk" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><i></i></button>
+</div></header>
+<main class="wrap">
+<section id="about">
+<div class="intro">
+<div class="kicker"><s></s>Industrial Software Engineer</div>
+<h1 aria-label="Mohd Kamleen"><span class="mask"><span>Mohd</span></span><span class="mask"><span>Kamleen<span>.</span></span></span></h1>
+<p>I build software for the factory floor and the web. For 3+ years, I’ve worked with <strong>C#/.NET, LabVIEW</strong> and the <strong>MERN stack</strong> to connect machines, data and people.</p>
+<div class="actions"><a class="primary" href="#projects">Explore projects <span>↓</span></a><a class="secondary" href="mailto:kamleenmohd@gmail.com?subject=Connecting%20through%20your%20portfolio&amp;body=Hi%20Kamleen%2C%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20%5Ba%20role%2C%20project%2C%20or%20question%5D.%0D%0A%0D%0ABest%2C%0D%0A%5BYour%20name%5D">Email me <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure aria-label="Industrial automation illustration">
+<div class="axis"></div><img src="arm.png" alt="Orange industrial robotic arm with a precision gripper" width="1254" height="1254" fetchpriority="high">
+<svg class="drawing" viewBox="0 0 500 500" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width=".8"><path d="M10 33V10H33M467 10H490V33M10 467V490H33M467 490H490V467"/>
+<path d="M32 308V357L65 390H172" stroke-dasharray="3 4"/>
+<circle cx="32" cy="308" r="11"/><circle cx="32" cy="308" r="3" fill="#ff602c" stroke="none"/>
+<path d="M248 6v8M244 10h8M486 250h8M490 246v8"/></g>
+<text x="65" y="380" fill="currentColor" font-size="10" letter-spacing="1.6" font-family="Consolas,monospace">FIG. 01 / ARM</text>
+</svg>
+<canvas id="cell" hidden role="img" aria-label="A robotic arm transfers a machined part between two stations"></canvas>
+<div class="cell-ui" hidden>
+<span class="cycle"></span>
+<button type="button" class="operate">Control arm ↗</button>
+<button type="button" class="play" aria-label="Pause robot animation">Ⅱ</button>
+</div>
+<div class="controls" hidden>
+<div class="guide"><span>Drag to move the arm</span><button type="button" class="automatic">Auto ↻</button></div>
+<div class="motion"><button type="button" class="reset" aria-label="Reset robot" title="Reset robot">↺</button>
+<input type="range" class="scrub" aria-label="Robot cycle position" min="0" max="600" step="1" value="0">
+<button type="button" class="step">Lower ↓</button></div>
+</div>
+</figure>
+</section>
+<div class="meta"><div><span class="pin">⌖</span> Delhi NCR, India</div><time id="clock"></time><div class="social"><a href="https://github.com/mohdkamleen">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/mohd-kamleen-186797195">LinkedIn <span aria-hidden="true">↗</span></a></div></div>
+<section id="projects" class="block"><div class="heading"><small>/ 01</small><h2>Selected work<span>.</span></h2></div>
+<div class="filters" aria-label="Filter projects" role="group"><button data-filter="-1" aria-pressed="true">All <sup>20</sup></button><button data-filter="0" aria-pressed="false">Web apps <sup>5</sup></button><button data-filter="1" aria-pressed="false">Automation <sup>7</sup></button><button data-filter="2" aria-pressed="false">Testing <sup>4</sup></button><button data-filter="3" aria-pressed="false">Data systems <sup>4</sup></button></div>
+<div class="list" id="project-list"><details data-group="0" data-featured>
+<summary><small>01</small><h3>Cloud kitchen ordering</h3><em>Web apps</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>MongoDB / Express / React / Node.js</b><p>I built an ordering platform where diners can sign in, browse the menu, add dishes to a cart and pay online. The platform also supports location-based services.</p><a class="project-link" href="https://kamuska.in" target="_blank" rel="noopener noreferrer">kamuska.in ↗</a></div></details>
+<details data-group="0">
+<summary><small>02</small><h3>Property listings</h3><em>Web apps</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>MongoDB / Express / React / Node.js</b><p>I worked on a real estate platform that brings property listings and management tools together, so users can browse properties and manage listing details.</p><a class="project-link" href="https://ucpox.com" target="_blank" rel="noopener noreferrer">ucpox.com ↗</a></div></details>
+<details data-group="0">
+<summary><small>03</small><h3>Online consultations</h3><em>Web apps</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>MongoDB / Express / React / Node.js</b><p>I helped build a web platform where patients can consult doctors online.</p><a class="project-link" href="https://mindikko.com" target="_blank" rel="noopener noreferrer">mindikko.com ↗</a></div></details>
+<details data-group="0">
+<summary><small>04</small><h3>Cricket league portal</h3><em>Web apps</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>MongoDB / Express / React / Node.js</b><p>I developed a portal for league administrators to manage players, teams and matches in one place.</p><a class="project-link" href="https://tbcla.in" target="_blank" rel="noopener noreferrer">tbcla.in ↗</a></div></details>
+<details data-group="0" data-featured>
+<summary><small>05</small><h3>23-station assembly line</h3><em>Web apps</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / ASP.NET Web Forms / SQL Server</b><p>I built a web application in C# using ASP.NET Web Forms to track parts across 23 welding, assembly and inspection stations. It checks master and final QR codes, tracks serial numbers, prevents duplicate records and generates reports.</p></div></details>
+<details data-group="3" data-featured>
+<summary><small>06</small><h3>Live Andon dashboards</h3><em>Data systems</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>LabVIEW / React / PLC / C# / ASP.NET / SQL Server</b><p>I built dashboards that show machine status and production by shift. Teams can see downtime, breakdowns and changes in people, machines, materials and methods (4M).</p></div></details>
+<details data-group="2" data-featured>
+<summary><small>07</small><h3>Motorcycle engine sensor testing</h3><em>Testing</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>LabVIEW / Data acquisition</b><p>I developed a LabVIEW application that collects sensor readings during engine sensor tests and lets operators monitor measurements as the test runs.</p></div></details>
+<details data-group="1" data-featured>
+<summary><small>08</small><h3>Two-stage assembly and testing</h3><em>Automation</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / WinForms / PLC / TCP/IP / iTAC</b><p>I built station workflows for housings and printed circuit board assemblies. The software coordinates marking, scanning, clamping, torque operations and preliminary tests, then exchanges data with iTAC.</p></div></details>
+<details data-group="2">
+<summary><small>09</small><h3>End-of-line camera inspection</h3><em>Testing</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / TCP/IP / Axis cameras</b><p>I worked on software that captures front and rear inspection images, stores their file paths and retrieves them for review. I also worked on image retention requirements.</p></div></details>
+<details data-group="1">
+<summary><small>10</small><h3>Machine software rollout planning</h3><em>Automation</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>SPM / QR scanners</b><p>I prepared a rollout plan for four special-purpose machines, covering software installation, QR scanner validation and steps to restore the previous version if needed.</p></div></details>
+<details data-group="1">
+<summary><small>11</small><h3>Laser engraving interface</h3><em>Automation</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / TCP/IP</b><p>I built a desktop application that communicates with external systems over TCP/IP to run laser marking jobs on manufactured parts.</p></div></details>
+<details data-group="3">
+<summary><small>12</small><h3>Component traceability</h3><em>Data systems</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / ASP.NET</b><p>I developed software that links component records to production steps so teams can trace a part’s manufacturing history.</p></div></details>
+<details data-group="2">
+<summary><small>13</small><h3>Recliner testing</h3><em>Testing</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / PLC / SQL Server</b><p>I helped maintain software that runs recliner tests, exchanges data with external systems and validates test results.</p></div></details>
+<details data-group="2">
+<summary><small>14</small><h3>Air vent force testing</h3><em>Testing</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / PLC / SQL Server</b><p>I wrote the logic that compares measured force with the limits for each air vent model before product release.</p></div></details>
+<details data-group="1">
+<summary><small>15</small><h3>Frame assembly verification</h3><em>Automation</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / ASP.NET / PLC / Barcode scanners</b><p>I implemented barcode checks and recorded assembly data at each station to verify the steps a frame had passed through.</p></div></details>
+<details data-group="1">
+<summary><small>16</small><h3>Seat track production</h3><em>Automation</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C#</b><p>I built workflows that record production data as seat tracks move through successive manufacturing stations.</p></div></details>
+<details data-group="1">
+<summary><small>17</small><h3>Rail manufacturing</h3><em>Automation</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C#</b><p>I developed station software that runs rail manufacturing operations and tracks progress at each stage.</p></div></details>
+<details data-group="3">
+<summary><small>18</small><h3>Multi-station process monitoring</h3><em>Data systems</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C#</b><p>I built monitoring workflows that organize production data by station so teams can review each station’s activity separately.</p></div></details>
+<details data-group="3">
+<summary><small>19</small><h3>Production record transfer</h3><em>Data systems</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>API integration</b><p>I supported production data exchange between supply chain systems by helping integrate APIs and handle records from individual stations.</p></div></details>
+<details data-group="1">
+<summary><small>20</small><h3>Sunshade manufacturing application</h3><em>Automation</em><i aria-hidden="true"></i></summary>
+<div class="detail"><b>C# / .NET / Windows Forms (WinForms)</b><p>I built a Windows desktop application in C# using Windows Forms to support sunshade production on the factory floor.</p></div></details></div>
+<button id="more-projects" type="button" aria-expanded="false" aria-controls="project-list" hidden>Show all 20 projects</button>
+</section>
+<section class="block" id="skills"><div class="heading"><small>/ 02</small><h2>Technical toolkit<span>.</span></h2></div>
+<p class="lead">I build sites with C# and ASP.NET MVC, Web Forms and the MERN stack. On production lines, I connect PLCs to desktop software, test sensors in LabVIEW and build live Andon dashboards.</p>
+<div class="skills">
 <div class="row"><b>MERN stack</b><p>MongoDB, Express.js, React.js, Node.js, JavaScript, Redux Toolkit, REST APIs</p></div>
 <div class="row"><b>Industrial automation</b><p>LabVIEW, SCADA/HMI, MES traceability, Andon dashboards, overall equipment effectiveness (OEE), data acquisition, test and measurement, machine vision</p></div>
 <div class="row"><b>PLCs and operator panels</b><p>Mitsubishi FX5U, GX Works3, Siemens S7 communication, basic PLC ladder logic, GOT and SoftGOT</p></div>
 <div class="row"><b>Industrial communication</b><p>TCP/IP, Ethernet, Modbus, RS-232, MC Protocol and Open Protocol</p></div>
 <div class="row"><b>Device integration</b><p>Barcode and QR scanners, Zebra and GoDEX printers, torque tools, cameras and lasers</p></div>
 <div class="row"><b>Frontend</b><p>HTML5, CSS3, Ant Design, Bootstrap, jQuery, responsive design, reusable components and real-time dashboards</p></div>
-<div class="row"><b>Desktop and backend</b><p>C#, .NET, ASP.NET, Windows Forms (WinForms), ASP.NET Web Forms, WPF, object-oriented programming (OOP), TCP/IP, application integration, validation and reporting</p></div>
+<div class="row"><b>ASP.NET web development</b><p>C#, ASP.NET MVC, ASP.NET Web Forms, data validation and reporting</p></div>
+<div class="row"><b>Desktop and backend</b><p>C#, .NET, Windows Forms (WinForms), WPF, object-oriented programming (OOP), TCP/IP and application integration</p></div>
 <div class="row"><b>Databases</b><p>SQL, SQL Server, MySQL, MongoDB, schema design, stored procedures and query optimization</p></div>
 <div class="row"><b>Infrastructure</b><p>Docker, Docker Compose, Linux, Nginx, IIS and fundamentals of AWS EC2, S3, Redis and Apache Kafka</p></div>
-<div class="row"><b>Development tools</b><p>Git, Visual Studio, VS Code, Postman, SQL Server Management Studio (SSMS)</p></div></section>
-</div>
-<section id="projects"><div class="label">02 / Projects</div><h2>Selected work<span class="accent">.</span></h2><div class="grid">
-<article><small>01 · MERN</small><h3>Cloud kitchen ordering</h3><p>I built an ordering platform where diners can sign in, browse the menu, add dishes to a cart and pay online. The platform also supports location-based services.</p><a class="project-link" href="https://kamuska.in" target="_blank" rel="noopener noreferrer">kamuska.in ↗</a></article>
-<article><small>02 · MERN</small><h3>Property listings</h3><p>I worked on a real estate platform that brings property listings and management tools together, so users can browse properties and manage listing details.</p><a class="project-link" href="https://ucpox.com" target="_blank" rel="noopener noreferrer">ucpox.com ↗</a></article>
-<article><small>03 · MERN</small><h3>Online consultations</h3><p>I helped build a web platform where patients can consult doctors online.</p><a class="project-link" href="https://mindikko.com" target="_blank" rel="noopener noreferrer">mindikko.com ↗</a></article>
-<article><small>04 · MERN</small><h3>Cricket league portal</h3><p>I developed a portal for league administrators to manage players, teams and matches in one place.</p><a class="project-link" href="https://tbcla.in" target="_blank" rel="noopener noreferrer">tbcla.in ↗</a></article>
-<article><small>05 · LabVIEW / C# / ASP.NET / PLC / SQL Server</small><h3>23-station assembly line</h3><p>I built software that tracks parts through welding, assembly and inspection. It checks master and final QR codes, tracks serial numbers, prevents duplicate records and generates reports.</p></article>
-<article><small>06 · LabVIEW / React / PLC / C# / ASP.NET / SQL Server</small><h3>Live Andon dashboards</h3><p>I built dashboards that show machine status and production by shift. Teams can see downtime, breakdowns and changes in people, machines, materials and methods (4M).</p></article>
-<article><small>07 · LabVIEW / Data acquisition</small><h3>Motorcycle engine sensor testing</h3><p>I developed a LabVIEW application that collects sensor readings during engine sensor tests and lets operators monitor measurements as the test runs.</p></article>
-<article><small>08 · C# / WinForms / PLC / TCP/IP / iTAC</small><h3>Two-stage assembly and testing</h3><p>I built station workflows for housings and printed circuit board assemblies. The software coordinates marking, scanning, clamping, torque operations and preliminary tests, then exchanges data with iTAC.</p></article>
-<article><small>09 · C# / TCP/IP / Axis cameras</small><h3>End-of-line camera inspection</h3><p>I worked on software that captures front and rear inspection images, stores their file paths and retrieves them for review. I also worked on image retention requirements.</p></article>
-<article><small>10 · SPM / QR scanners</small><h3>Machine software rollout planning</h3><p>I prepared a rollout plan for four special-purpose machines, covering software installation, QR scanner validation and steps to restore the previous version if needed.</p></article>
-<article><small>11 · C# / TCP/IP</small><h3>Laser engraving interface</h3><p>I built a desktop application that communicates with external systems over TCP/IP to run laser marking jobs on manufactured parts.</p></article>
-<article><small>12 · C# / ASP.NET</small><h3>Component traceability</h3><p>I developed software that links component records to production steps so teams can trace a part’s manufacturing history.</p></article>
-<article><small>13 · C# / PLC / SQL Server</small><h3>Recliner testing</h3><p>I helped maintain software that runs recliner tests, exchanges data with external systems and validates test results.</p></article>
-<article><small>14 · C# / PLC / SQL Server</small><h3>Air vent force testing</h3><p>I wrote the logic that compares measured force with the limits for each air vent model before product release.</p></article>
-<article><small>15 · C# / ASP.NET / PLC / Barcode scanners</small><h3>Frame assembly verification</h3><p>I implemented barcode checks and recorded assembly data at each station to verify the steps a frame had passed through.</p></article>
-<article><small>16 · C#</small><h3>Seat track production</h3><p>I built workflows that record production data as seat tracks move through successive manufacturing stations.</p></article>
-<article><small>17 · C#</small><h3>Rail manufacturing</h3><p>I developed station software that runs rail manufacturing operations and tracks progress at each stage.</p></article>
-<article><small>18 · C#</small><h3>Multi-station process monitoring</h3><p>I built monitoring workflows that organize production data by station so teams can review each station’s activity separately.</p></article>
-<article><small>19 · API integration</small><h3>Production record transfer</h3><p>I supported production data exchange between supply chain systems by helping integrate APIs and handle records from individual stations.</p></article></div></section>
-
-<section id="experience"><div class="label">03 / Experience</div><h2>Work and internships<span class="accent">.</span></h2>
-<div class="row"><time>Oct 2023 – Present</time><div><h3>Software Developer</h3><b>Pioneer Machine and Automation Pvt. Ltd. · Ghaziabad</b><p>I build C# desktop and ASP.NET web applications for manufacturing teams. I design SQL Server schemas and stored procedures, integrate REST APIs and build live dashboards with React, Ant Design, Bootstrap and jQuery. I also troubleshoot issues and support releases.</p><p>I develop LabVIEW test software and SCADA/HMI screens, integrate PLCs and shop-floor devices, and implement cycle interlocks. My software validates barcodes, tracks serial numbers and records pass/fail results. I also support on-site commissioning and troubleshooting.</p></div></div>
+<div class="row"><b>Development tools</b><p>Git, Visual Studio, VS Code, Postman, SQL Server Management Studio (SSMS)</p></div></div></section>
+<section class="block history" id="experience"><div class="heading"><small>/ 03</small><h2>Experience<span>.</span></h2></div>
+<div class="row"><time>Oct 2023 – Present</time><div><h3>Software Developer</h3><b>Pioneer Machine and Automation Pvt. Ltd. · Delhi NCR</b><p>I build C# desktop and ASP.NET web applications for manufacturing teams. I design SQL Server schemas and stored procedures, integrate REST APIs and build live dashboards with React, Ant Design, Bootstrap and jQuery. I also troubleshoot issues and support releases.</p><p>I develop LabVIEW test software and SCADA/HMI screens, integrate PLCs and shop-floor devices, and implement cycle interlocks. My software validates barcodes, tracks serial numbers and records pass/fail results. I also support on-site commissioning and troubleshooting.</p></div></div>
 <div class="row"><time>Feb 2022 – Mar 2023</time><div><h3>Full Stack Developer Intern</h3><b>UCPro LLP</b><p>I worked with a distributed team to develop MERN features, build REST APIs and design MongoDB schemas.</p></div></div>
 <div class="row"><time>Aug – Sep 2020</time><div><h3>Web Developer Intern</h3><b>DigiCoders Technologies Pvt. Ltd.</b><p>I built responsive pages with HTML, CSS and JavaScript, debugged frontend issues and improved the interface.</p></div></div></section>
-<section id="education"><div class="label">04 / Education</div><h2>Education<span class="accent">.</span></h2>
-<div class="row"><time>Apr 2021 – Jun 2024</time><div><h3>B.Tech in Computer Science and Engineering</h3><p>University of Lucknow · CGPA 6.97</p></div></div>
-<div class="row"><time>Jul 2018 – Jan 2021</time><div><h3>Diploma in Information Technology</h3><p>Government Polytechnic, Ambedkar Nagar · CGPA 7.00</p></div></div></section>
-<section id="contact"><div class="label">05 / Contact</div><h2>Let’s talk<span class="accent">.</span></h2><a href="mailto:kamleenmohd@gmail.com">kamleenmohd@gmail.com ↗</a><p style="margin-top:30px">Ghaziabad, Uttar Pradesh, India</p></section></main>
-<footer>© Mohd Kamleen<a href="#top">Back to top ↑</a></footer></body></html>
+<section class="block history" id="education"><div class="heading"><small>/ 04</small><h2>Education<span>.</span></h2></div>
+<div class="row"><time>Apr 2021 – Jun 2024</time><div><h3>B.Tech in Computer Science and Engineering</h3><p>University of Lucknow</p></div></div>
+<div class="row"><time>Jul 2018 – Jan 2021</time><div><h3>Diploma in Information Technology</h3><p>Government Polytechnic, Ambedkar Nagar</p></div></div></section>
+<section class="block" id="contact"><small>/ 05 &nbsp; CONTACT</small><h2>Let’s talk<span>.</span></h2>
+<a class="mail" href="mailto:kamleenmohd@gmail.com?subject=Connecting%20through%20your%20portfolio&amp;body=Hi%20Kamleen%2C%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20%5Ba%20role%2C%20project%2C%20or%20question%5D.%0D%0A%0D%0ABest%2C%0D%0A%5BYour%20name%5D">kamleenmohd@gmail.com <span aria-hidden="true">↗</span></a></section>
+</main>
+<div class="factory">
+<div class="scan-count">Containers scanned <strong id="scan-total">0000</strong></div>
+<svg aria-hidden="true" viewBox="0 0 1000 142" fill="none" stroke="currentColor" stroke-width="1.5">
+<defs>
+<pattern id="rollers" width="40" height="40" patternUnits="userSpaceOnUse" y="92">
+<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="4"/>
+</pattern>
+<pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+<rect width="6" height="14" stroke="none" fill="#ff632e"/></pattern>
+<g id="parcel"><rect width="86" height="56" rx="5" fill="#171717"/>
+<path d="M8 7H78M8 49H78M30 0V16H56V0" />
+<path d="M13 26v14m5-14v14m3-14v14m6-14v14m3-14v14m5-14v14M65 36l6-6 6 6m-6-6v12" stroke="#bbb"/></g>
+</defs>
+<rect x="0" y="92" width="1000" height="40" rx="20" fill="url(#rollers)"/>
+<path class="belt" d="M0 91H1000" stroke="#ff632e" stroke-width="3" stroke-dasharray="10 6"/>
+<g class="boxes"><use href="#parcel" x="-343" y="34"/><use href="#parcel" x="-143" y="34"/><use href="#parcel" x="57" y="34"/><use href="#parcel" x="257" y="34"/><use href="#parcel" x="457" y="34"/><use href="#parcel" x="657" y="34"/><use href="#parcel" x="857" y="34"/></g>
+<path d="M439 91V21Q439 11 449 11H551Q561 11 561 21V91" stroke="#555" stroke-width="8"/>
+<rect x="460" y="3" width="80" height="18" fill="#131313" rx="4"/>
+<rect x="474" y="7" width="52" height="10" fill="url(#stripe)" stroke="none"/>
+<g class="laser"><path d="M500 22L467 90H533Z" fill="#ff632e" fill-opacity=".22" stroke="none"/>
+<path d="M500 22V90" stroke="#ff632e" stroke-width="3"/></g>
+</svg></div>
+<footer class="wrap"><div>© Mohd Kamleen</div><div class="social"><a href="https://github.com/mohdkamleen">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/mohd-kamleen-186797195">LinkedIn <span aria-hidden="true">↗</span></a></div><a href="#top">Back to top ↑</a></footer>
+</body></html>
