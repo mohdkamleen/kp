@@ -7,6 +7,8 @@
 <link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="portfolio.css">
 <script src="portfolio.js" defer></script>
+<script src="reports.js" defer></script>
+<script src="skill-motion.js" defer></script>
 <script defer src="three.min.js"></script>
 <script defer src="robot.js"></script></head>
 <body id="top">
@@ -16,8 +18,31 @@
 <nav id="nav"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
 <button class="tour" type="button" aria-label="Play auto-scroll" title="Play auto-scroll" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2L14 8 4 14Z"/></svg><span>Auto-scroll</span></button>
 <a class="talk" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><i></i></button>
+<button class="menu" aria-expanded="false" aria-controls="mobile-menu" aria-haspopup="dialog" aria-label="Open navigation"><i></i></button>
 </div></header>
+<dialog id="mobile-menu" aria-label="Site navigation">
+  <div class="menu-sheet">
+    <div class="menu-top">
+      <div class="menu-brand" aria-label="Mohd Kamleen"></div>
+      <button type="button" class="dismiss" autofocus>Close <span aria-hidden="true"></span></button>
+    </div>
+    <div class="menu-label"><s></s> Navigation</div>
+    <div class="menu-links" role="navigation" aria-label="Portfolio sections"></div>
+    <div class="menu-base">
+      <svg class="schematic" viewBox="0 0 240 170" fill="none" stroke="currentColor" aria-hidden="true">
+        <g opacity=".48" stroke-dasharray="3 5"><circle cx="164" cy="124" r="108"/><circle cx="164" cy="124" r="82"/><path d="M0 124H240M164 0V170M0 37H240M45 0V170"/></g>
+        <g stroke-width="1.5" stroke-linejoin="round">
+          <path d="M129 163h73l-6-13h-60zM137 149l6-24m49 24-7-25M144 124l-28-82m65 69-41-82M148 102l-19-52m37 52-28-59"/>
+          <circle cx="164" cy="124" r="21"/><circle cx="164" cy="124" r="14"/><circle cx="164" cy="124" r="6"/>
+          <path d="M118 21 44 46M122 49 51 62M66 49l37-11M42 46c26-20 42-16 67-31s36-2 45 21l34 78"/>
+          <circle cx="127" cy="35" r="16"/><circle cx="127" cy="35" r="10"/>
+          <circle cx="45" cy="55" r="10"/><path d="m38 62-6 16 13 5 6-20M30 78l-4 7 20 7 3-7ZM29 87l-5 14 3 6m15-15-5 14-6 3M120 164h100"/>
+        </g>
+      </svg>
+      <div class="menu-social"><a href="https://github.com/mohdkamleen">GitHub ↗</a><a href="https://linkedin.com/in/mohd-kamleen-186797195">LinkedIn ↗</a></div>
+    </div>
+  </div>
+</dialog>
 <main class="wrap">
 <section id="about">
 <div class="intro">
@@ -35,7 +60,12 @@
 <path d="M248 6v8M244 10h8M486 250h8M490 246v8"/></g>
 <text x="65" y="380" fill="currentColor" font-size="10" letter-spacing="1.6" font-family="Consolas,monospace">FIG. 01 / ARM</text>
 </svg>
-<canvas id="cell" hidden role="img" aria-label="A robotic arm transfers a machined part between two stations"></canvas>
+<canvas id="cell" hidden role="img" aria-label="A robotic arm picks steel car seat frames from a conveyor and lowers them to the labeling and dispatch line"></canvas>
+<div class="load-count" hidden><span>Frames sent ↓ <strong>0000</strong></span></div>
+<div class="scan-line" hidden aria-hidden="true"></div>
+<button class="blueprint" hidden type="button" aria-pressed="false">
+<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 1 18 5.5V15L10 19 2 15V5.5ZM2 5.5 10 10 18 5.5M10 10V19M2 15 10 10 18 15M10 1V10"/></svg>
+Blueprint</button>
 <div class="cell-ui" hidden>
 <span class="cycle"></span>
 <button type="button" class="operate">Control arm ↗</button>
@@ -44,7 +74,7 @@
 <div class="controls" hidden>
 <div class="guide"><span>Drag to move the arm</span><button type="button" class="automatic">Auto ↻</button></div>
 <div class="motion"><button type="button" class="reset" aria-label="Reset robot" title="Reset robot">↺</button>
-<input type="range" class="scrub" aria-label="Robot cycle position" min="0" max="600" step="1" value="0">
+<input type="range" class="scrub" aria-label="Part transfer position" min="0" max="600" step="1" value="0">
 <button type="button" class="step">Lower ↓</button></div>
 </div>
 </figure>
@@ -114,8 +144,79 @@
 <div class="detail"><b>C# / .NET / Windows Forms (WinForms)</b><p>I built a Windows desktop application in C# using Windows Forms to support sunshade production on the factory floor.</p></div></details></div>
 <button id="more-projects" type="button" aria-expanded="false" aria-controls="project-list" hidden>Show all 20 projects</button>
 </section>
-<section class="block" id="skills"><div class="heading"><small>/ 02</small><h2>Technical toolkit<span>.</span></h2></div>
-<p class="lead">I build sites with C# and ASP.NET MVC, Web Forms and the MERN stack. On production lines, I connect PLCs to desktop software, test sensors in LabVIEW and build live Andon dashboards.</p>
+<div class="transfer-window">
+  <section class="station-panel" aria-label="Simulated operator screen">
+    <div class="panel-title">Seat assembly <small>SIM</small></div>
+    <div class="panel-user">
+      <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+        <path d="M3 46V38Q4 30 24 30T45 38V46" fill="#58616a"/>
+        <path d="M10 32L17 46M38 32L31 46" stroke="#ff813b" stroke-width="5"/>
+        <path d="M13 15H35V22Q24 42 13 22Z" fill="#d8b59c"/>
+        <path d="M10 16A14 14 0 0 1 38 16M6 15H42V19H6Z" fill="#ff702e"/>
+        <path d="M24 2V13" stroke="#ffbb81" stroke-width="4"/>
+        <path d="M14 20H34V24H14Z" fill="#24282e"/>
+      </svg>
+      <div>Operator <b id="cell-operator">—</b></div><div>Shift <b id="cell-shift">—</b></div>
+    </div>
+    <div class="panel-frame">Frame ID <b id="cell-frame">Awaiting frame</b></div>
+    <div class="panel-process"><span>Scan</span><span>Weld</span><span>Trim</span></div>
+    <div class="panel-status"><span></span><b id="cell-action">Waiting for frame</b>
+      <svg class="tap-hand" aria-hidden="true" viewBox="0 0 40 44" width="32" height="36">
+        <circle cx="10" cy="7" r="6" fill="none" stroke="#fff"/>
+        <path d="M15 39L3 23Q2 18 7 20L12 24L7 9Q6 4 11 6L18 19L16 13Q18 10 21 13L24 18L23 15Q26 12 29 17Q35 16 36 24L36 34L19 43Z" fill="#f9fafb" stroke="#1a1b1e" stroke-width="1.6"/>
+      </svg>
+    </div>
+  </section>
+  <svg class="assembly-cell" role="img" aria-label="The operator scans a frame, a robot welds it, and a powered conveyor feeds upholstery from the right for fitting." viewBox="0 0 530 240" fill="none">
+    <defs>
+      <g id="lift-tray">
+        <use href="#blank" x="-43" y="-35"/>
+        <rect x="-55" y="21" width="110" height="19" rx="4" fill="url(#steel)" stroke="#666870"/>
+        <path d="M-45 26H45" stroke="#ff632e" stroke-width="4"/>
+        <path d="M-55 14v22M55 14v22" stroke="url(#alloy)" stroke-width="9"/>
+      </g>
+    </defs>
+    <path d="M83 0V240H197V0" fill="#121214"/>
+    <path d="M83 0V240M197 0V240" stroke="#49505a" stroke-width="10"/>
+    <path d="M83 0V240M197 0V240" stroke="#ff632e" stroke-width="5" stroke-dasharray="9 23"/>
+    <path d="M60 0V240M220 0V240" stroke="#46464b" stroke-width="5" stroke-dasharray="1 9"/>
+    <g class="transfer-trays" transform="translate(140 120)">
+      <use href="#lift-tray" y="-216"/>
+      <g><use href="#lift-tray"/><use class="upholstery" href="#trim" x="-43" y="-35"/></g>
+      <g transform="translate(0 216)"><use href="#lift-tray"/><use href="#trim" x="-43" y="-35"/></g>
+    </g>
+    <g stroke-linecap="round">
+      <path class="weld-arm" stroke="#fc601e" stroke-width="13"/>
+      <circle cx="25" cy="162" r="14" fill="url(#steel)" stroke="#969ca3" stroke-width="4"/>
+      <circle class="elbow" r="10" fill="#2e3035" stroke="#dcdee4" stroke-width="4"/>
+      <g class="torch"><path d="M-19 -13L-8 -5" stroke="#93979e" stroke-width="10"/><path d="M-7 -5L0 0" stroke="#ffb255" stroke-width="4"/>
+        <g class="sparks" stroke="#ffbf5b" stroke-width="2">
+          <path d="M-6 -9l-8 -12M0 -8v-21M6 -5l17 -10M7 1l28 3M5 5l11 16M-4 6l-8 20M-8 4l-16 7"/>
+          <circle r="7" fill="#fff" stroke="#78dbff" stroke-width="3"/>
+        </g>
+      </g>
+      <g class="frame-reader">
+        <path d="M97 65V54H108M172 54H183V65M97 123V134H108M172 134H183V123" stroke="#91f4c3" stroke-width="2"/>
+        <path class="read-beam" d="M99 0H181" stroke="#96ffd6" stroke-width="3"/>
+      </g>
+      <path d="M250 157V200M489 157V200M240 200H260M479 200H499" stroke="#444952" stroke-width="8"/>
+      <rect x="233" y="136" width="310" height="27" rx="10" fill="url(#steel)" stroke="#535862"/>
+      <path class="trim-tread" d="M236 136H540" stroke="#ff6428" stroke-width="3" stroke-dasharray="9 6"/>
+      <g class="trim-rollers"></g>
+      <use class="trim-load" href="#trim" x="-43" y="85"/>
+      <use class="trim-next" href="#trim" x="-43" y="85"/>
+      <path d="M183 25H487V64" stroke="#636974" stroke-width="8"/>
+      <g class="fitting-press"><path d="M0 0V-63" stroke="#9298a2" stroke-width="8"/><rect x="-14" y="-70" width="28" height="16" fill="url(#steel)" stroke="#aaa" rx="4"/><path d="M0 -23V22" stroke="#ff632e" stroke-width="7"/></g>
+      <rect x="482" y="69" width="36" height="61" rx="6" fill="url(#steel)" stroke="#67696e"/>
+      <path d="M491 104H509M491 110H509M491 116H509" stroke="#868b94" stroke-width="3"/>
+      <circle cx="500" cy="83" r="4" fill="#82ebac"/>
+      <path d="M301 179l-6 6 6 6m12-12-6 6 6 6" stroke="#ff632e" stroke-width="2"/>
+      <text x="329" y="190" fill="#d2ceca" font-family="Consolas,monospace" font-size="14" letter-spacing="2">TRIM FEED</text>
+    </g>
+  </svg>
+</div>
+<section class="block" id="skills"><div class="heading"><small>/ 02</small><h2>Skills<span>.</span></h2></div>
+
 <div class="skills">
 <div class="row"><b>MERN stack</b><p>MongoDB, Express.js, React.js, Node.js, JavaScript, Redux Toolkit, REST APIs</p></div>
 <div class="row"><b>Industrial automation</b><p>LabVIEW, SCADA/HMI, MES traceability, Andon dashboards, overall equipment effectiveness (OEE), data acquisition, test and measurement, machine vision</p></div>
@@ -128,6 +229,43 @@
 <div class="row"><b>Databases</b><p>SQL, SQL Server, MySQL, MongoDB, schema design, stored procedures and query optimization</p></div>
 <div class="row"><b>Infrastructure</b><p>Docker, Docker Compose, Linux, Nginx, IIS and fundamentals of AWS EC2, S3, Redis and Apache Kafka</p></div>
 <div class="row"><b>Development tools</b><p>Git, Visual Studio, VS Code, Postman, SQL Server Management Studio (SSMS)</p></div></div></section>
+<section id="load-test" aria-labelledby="test-title">
+  <svg class="test-rig" viewBox="0 0 480 245" role="img" aria-label="A pneumatic press compresses the seat cushion and releases it before final inspection." fill="none">
+    <path d="M159 0V245M321 0V245" stroke="#444950" stroke-width="10"/>
+    <path d="M159 0V245M321 0V245" stroke="#ff632e" stroke-width="5" stroke-dasharray="9 23"/>
+    <path d="M71 212V41H409V212" stroke="#363b41" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M68 206V38H404V206" stroke="#89919c" stroke-width="3"/>
+    <path d="M40 213H128M352 213H440" stroke="#757982" stroke-width="8"/>
+    <path d="M92 55V192M388 55V192" stroke="#a8adb4" stroke-width="3" stroke-dasharray="1 10"/>
+    <path d="M91 192H390" stroke="#434850" stroke-width="9"/>
+    <rect x="172" y="175" width="136" height="14" rx="4" fill="url(#steel)" stroke="#8b8f96"/>
+    <path d="M179 179H301" stroke="#ff632e" stroke-width="3"/>
+    <g class="test-seat">
+      <use href="#blank"/><use href="#backrest"/>
+      <use class="test-pad" href="#padding"/>
+    </g>
+    <g class="test-piston">
+      <rect x="231" y="-100" width="18" height="145" fill="url(#alloy)"/>
+      <rect x="217" y="39" width="46" height="12" rx="4" fill="url(#cab)"/>
+      <path d="M240 51V60" stroke="#a3aab0" stroke-width="14"/>
+      <rect x="202" y="56" width="76" height="11" rx="4" fill="url(#steel)" stroke="#9d9da2"/>
+    </g>
+    <rect x="207" y="6" width="66" height="44" rx="6" fill="url(#steel)" stroke="#888d96"/>
+    <rect x="214" y="12" width="52" height="8" fill="url(#stripe)"/>
+    <circle class="test-lamp" cx="240" cy="34" r="5" fill="#ff632e"/>
+    <path d="M112 96h18m-18 12h18m220-12h18m-18 12h18" stroke="#ff632e" stroke-width="3"/>
+  </svg>
+  <div class="test-data">
+    <div class="test-line"><h3 id="test-title">Cushion load test</h3><small>SIM</small></div>
+    <div class="test-line"><span id="test-frame">Awaiting seat</span><b id="test-state">Idle</b></div>
+    <svg class="test-chart" viewBox="0 0 320 62" fill="none" aria-hidden="true">
+      <path d="M0 12H320M0 35H320M0 58H320M80 0V60M160 0V60M240 0V60" stroke="#343437"/>
+      <path id="force-trace" stroke="#ff733b" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle id="force-tip" r="3" fill="#fff"/>
+    </svg>
+    <div class="test-line"><span>Force <b id="test-force">0 N</b></span><span>Compression <b id="test-depth">0 mm</b></span></div>
+  </div>
+</section>
 <section class="block history" id="experience"><div class="heading"><small>/ 03</small><h2>Experience<span>.</span></h2></div>
 <div class="row"><time>Oct 2023 – Present</time><div><h3>Software Developer</h3><b>Pioneer Machine and Automation Pvt. Ltd. · Delhi NCR</b><p>I build C# desktop and ASP.NET web applications for manufacturing teams. I design SQL Server schemas and stored procedures, integrate REST APIs and build live dashboards with React, Ant Design, Bootstrap and jQuery. I also troubleshoot issues and support releases.</p><p>I develop LabVIEW test software and SCADA/HMI screens, integrate PLCs and shop-floor devices, and implement cycle interlocks. My software validates barcodes, tracks serial numbers and records pass/fail results. I also support on-site commissioning and troubleshooting.</p></div></div>
 <div class="row"><time>Feb 2022 – Mar 2023</time><div><h3>Full Stack Developer Intern</h3><b>UCPro LLP</b><p>I worked with a distributed team to develop MERN features, build REST APIs and design MongoDB schemas.</p></div></div>
@@ -139,26 +277,136 @@
 <a class="mail" href="mailto:kamleenmohd@gmail.com?subject=Connecting%20through%20your%20portfolio&amp;body=Hi%20Kamleen%2C%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20%5Ba%20role%2C%20project%2C%20or%20question%5D.%0D%0A%0D%0ABest%2C%0D%0A%5BYour%20name%5D">kamleenmohd@gmail.com <span aria-hidden="true">↗</span></a></section>
 </main>
 <div class="factory">
-<div class="scan-count">Containers scanned <strong id="scan-total">0000</strong></div>
-<svg aria-hidden="true" viewBox="0 0 1000 142" fill="none" stroke="currentColor" stroke-width="1.5">
+<div class="scan-count">Scanned <strong id="scan-total">0000</strong> Trucks sent <strong id="truck-total">000</strong></div>
+<svg role="img" aria-label="Car seats receive a label and inspection. Failed seats divert to rework. Each truck leaves with three accepted seats." viewBox="0 0 1000 370" fill="none" stroke="currentColor" stroke-width="1.5">
 <defs>
-<pattern id="rollers" width="40" height="40" patternUnits="userSpaceOnUse" y="92">
-<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="4"/>
-</pattern>
-<pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-<rect width="6" height="14" stroke="none" fill="#ff632e"/></pattern>
-<g id="parcel"><rect width="86" height="56" rx="5" fill="#171717"/>
-<path d="M8 7H78M8 49H78M30 0V16H56V0" />
-<path d="M13 26v14m5-14v14m3-14v14m6-14v14m3-14v14m5-14v14M65 36l6-6 6 6m-6-6v12" stroke="#bbb"/></g>
+  <pattern id="rollers" width="40" height="40" patternUnits="userSpaceOnUse" y="190">
+    <circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="4"/>
+  </pattern>
+  <pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <rect width="6" height="14" stroke="none" fill="#ff632e"/>
+  </pattern>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="#373533"/><stop offset="1" stop-color="#151515"/>
+  </linearGradient>
+  <linearGradient id="alloy">
+    <stop stop-color="#424857"/><stop offset=".24" stop-color="#edf2ff"/><stop offset=".48" stop-color="#858d99"/><stop offset=".8" stop-color="#393f49"/><stop offset="1" stop-color="#a7b0bb"/>
+  </linearGradient>
+  <linearGradient id="cab" x2="0" y2="1">
+    <stop stop-color="#ff914e"/><stop offset=".45" stop-color="#ff5418"/><stop offset="1" stop-color="#902607"/>
+  </linearGradient>
+  <g id="blank" stroke="#b8c1cb" stroke-width="5" fill="none" stroke-linejoin="round">
+    <path d="M15 53H71M11 43H75L68 17H18ZM18 17L14 -20Q14 -32 26 -32H60Q72 -32 72 -20L68 17M33 -32V-45H53V-32"/>
+    <path d="M18 -19H68M18 -6H68M18 7H68M20 30H66" stroke="#707986" stroke-width="3"/>
+    <path d="M19 44v8M67 44v8" stroke-width="8"/>
+  </g>
+  <linearGradient id="leather" x2="1" y2=".2">
+    <stop stop-color="#262a30"/><stop offset=".28" stop-color="#555a60"/><stop offset=".78" stop-color="#373b43"/><stop offset="1" stop-color="#14171c"/>
+  </linearGradient>
+  <g id="backrest" fill="url(#leather)" stroke="#959aa2" stroke-width="1.6">
+    <rect x="25" y="-53" width="36" height="19" rx="7"/>
+    <path d="M13 21L8 -14Q7 -34 23 -34H63Q79 -34 78 -14L73 21Z"/>
+    <path d="M15 21L10 -15Q9 -28 20 -30L28 -16V20M71 21L76 -15Q77 -28 66 -30L58 -16V20" stroke="#ff632e" stroke-width="3"/>
+    <path d="M32 -22H54M32 -14H54M32 -6H54M32 2H54M32 10H54" stroke="#24252b"/>
+  </g>
+  <g id="padding" fill="url(#leather)" stroke="#959aa2" stroke-width="1.6">
+    <path d="M14 18H72Q80 18 82 36V42Q82 49 73 49H13Q4 49 4 42V36Q6 18 14 18Z"/>
+    <path d="M7 36H79M23 21L19 35M63 21L67 35" stroke="#fe692f" stroke-width="2.5"/>
+  </g>
+  <g id="trim"><use href="#backrest"/><use href="#padding"/></g>
+  <g id="parcel"><use href="#blank"/><use href="#trim"/></g>
+  <g id="wheel">
+    <circle r="23" fill="#121215"/><circle r="14" fill="url(#alloy)"/>
+    <circle r="9" stroke="#202227" stroke-width="4" stroke-dasharray="4 3"/>
+    <circle r="5" fill="#242427"/>
+  </g>
+  <g id="barcode">
+    <rect width="40" height="24" rx="2" fill="#fff6e9" stroke="none"/>
+    <path d="M4 4h5v5H4zM15 4h5v5h-5zM4 15h5v5H4zM12 3v4m0 2v4H6m-3-1h2m8 3v6m3-10v5h5m-5 4h3m1-8v2" stroke="#101010" stroke-width="2"/>
+    <path d="M24 6h12M24 10h8M24 15h11M24 18h9" stroke="#101010" stroke-width="1.6"/>
+  </g>
+  <g id="tagged"><use href="#parcel"/><use href="#barcode" x="23" y="17"/></g>
+  <clipPath id="output"><rect x="210" y="85" width="60" height="98"/></clipPath>
 </defs>
-<rect x="0" y="92" width="1000" height="40" rx="20" fill="url(#rollers)"/>
-<path class="belt" d="M0 91H1000" stroke="#ff632e" stroke-width="3" stroke-dasharray="10 6"/>
-<g class="boxes"><use href="#parcel" x="-343" y="34"/><use href="#parcel" x="-143" y="34"/><use href="#parcel" x="57" y="34"/><use href="#parcel" x="257" y="34"/><use href="#parcel" x="457" y="34"/><use href="#parcel" x="657" y="34"/><use href="#parcel" x="857" y="34"/></g>
-<path d="M439 91V21Q439 11 449 11H551Q561 11 561 21V91" stroke="#555" stroke-width="8"/>
-<rect x="460" y="3" width="80" height="18" fill="#131313" rx="4"/>
-<rect x="474" y="7" width="52" height="10" fill="url(#stripe)" stroke="none"/>
-<g class="laser"><path d="M500 22L467 90H533Z" fill="#ff632e" fill-opacity=".22" stroke="none"/>
-<path d="M500 22V90" stroke="#ff632e" stroke-width="3"/></g>
+<g class="station-names" fill="#d5cec7" stroke="none" text-anchor="middle">
+  <text x="270" y="24">PRINT + APPLY</text><text x="460" y="24">SCAN</text><text x="740" y="24">DISPATCH</text>
+</g>
+<path d="M460 36V49M740 36V84" stroke-dasharray="3 6"/>
+<path d="M0 245H1000" stroke="#393938"/>
+<path d="M40 0V222M146 0V222" stroke="#49505a" stroke-width="9"/>
+<path d="M40 0V200M146 0V200" stroke="#ff632e" stroke-width="5" stroke-dasharray="9 23"/>
+<path d="M80 20l13 12 13-12M80 39l13 12 13-12" stroke="#ff632e" stroke-width="4"/>
+<g class="carrier"><rect x="43" y="189" width="100" height="22" rx="4" fill="url(#steel)"/>
+<path d="M47 193H139" stroke="#ff632e" stroke-width="4"/></g>
+<rect x="145" y="190" width="415" height="40" rx="16" fill="url(#rollers)"/>
+<path class="belt" d="M145 189H560" stroke="#ff632e" stroke-width="3" stroke-dasharray="10 6"/>
+<g class="truck">
+  <g stroke="#23232a">
+    <rect x="565" y="189" width="370" height="32" rx="5" fill="url(#steel)"/>
+    <path d="M566 194H834" stroke="#ff682b" stroke-width="6"/>
+    <path d="M838 216V95Q838 83 850 83H907Q920 83 925 96L949 151V217Z" fill="url(#cab)"/>
+    <path d="M851 98H910L930 143H851Z" fill="#162b39" stroke="#232529" stroke-width="5"/>
+    <path d="M860 139L882 102H899L877 139Z" fill="#324755" stroke="none"/>
+    <path d="M850 159H870M933 165H951M933 174H951" stroke-width="5"/>
+    <rect x="928" y="186" width="21" height="11" rx="3" fill="#fff2c2"/>
+    <rect x="925" y="205" width="31" height="13" rx="3" fill="url(#alloy)"/>
+    <path d="M568 204H580" stroke="#ff4620" stroke-width="7"/>
+  </g>
+  <use href="#wheel" x="610" y="222"/><use href="#wheel" x="662" y="222"/><use href="#wheel" x="889" y="222"/>
+  <use class="cargo" href="#tagged" x="740" y="132"/><use class="cargo" href="#tagged" x="652" y="132"/><use class="cargo" href="#tagged" x="564" y="132"/>
+</g>
+<g transform="translate(30 0)">
+<path d="M179 188V47H201M190 188V65H202" stroke="#555" stroke-width="4"/>
+</g>
+<g class="boxes" transform="translate(30 0)">
+  <use href="#parcel" x="197" y="132"/><use class="applied" href="#barcode" x="220" y="149"/>
+</g>
+<g class="reject-lane">
+  <path d="M460 189V328H218" stroke="#302526" stroke-width="22"/>
+  <path d="M460 189V328H218" stroke="#ff6356" stroke-width="3" stroke-dasharray="9 7"/>
+  <rect x="202" y="301" width="272" height="38" rx="16" fill="url(#rollers)"/>
+  <text x="500" y="325" fill="#fa8174" stroke="none" font-family="monospace" font-size="19">NG / REWORK</text>
+</g>
+<text class="inspection" x="535" y="86" font-family="monospace" font-size="26" font-weight="bold" stroke="none"/>
+<use class="outfeed" href="#tagged" x="417" y="132"/>
+<g transform="translate(30 0)">
+<!-- Paper feeds through the slot before the pneumatic pad descends. -->
+<g clip-path="url(#output)">
+  <g class="applicator">
+    <rect x="235" y="13" width="10" height="70" fill="#999"/>
+    <rect x="214" y="79" width="52" height="7" rx="2" fill="#ff632e" stroke="#ff632e"/>
+    <use class="paper" href="#barcode" x="220" y="85"/>
+  </g>
+</g>
+<rect x="191" y="33" width="98" height="52" rx="7" fill="url(#steel)"/>
+<circle cx="213" cy="56" r="14" fill="#111"/><circle cx="213" cy="56" r="7" stroke="#d0cbc6" stroke-width="5"/>
+<rect x="235" y="44" width="43" height="17" rx="3" fill="#090909"/>
+<circle class="printer-led" cx="243" cy="52" r="3" fill="#ff632e" stroke="none"/>
+<path d="M250 50h21m-21 5h14" stroke="#999"/>
+<rect x="211" y="77" width="58" height="7" rx="2" fill="#090909"/>
+</g>
+<g transform="translate(-137 0)">
+<path d="M536 189V67Q536 57 546 57H648Q658 57 658 67V189" stroke="#555" stroke-width="8"/>
+<rect x="557" y="49" width="80" height="18" fill="#131313" rx="4"/>
+<rect x="571" y="53" width="52" height="10" fill="url(#stripe)" stroke="none"/>
+<g class="laser"><path d="M597 68L564 188H630Z" fill="#ff632e" fill-opacity=".22" stroke="none"/>
+<path d="M597 68V188" stroke="#ff632e" stroke-width="3"/></g>
+</g>
 </svg></div>
+<section class="wrap production-log" aria-labelledby="log-title">
+  <div class="log-heading"><h2 id="log-title">Production log<span>.</span></h2><span id="log-mode">Simulation</span>
+    <div class="exports" role="group" aria-label="Download production report">
+      <button type="button" data-report="xlsx" disabled>Excel</button>
+      <button type="button" data-report="pdf" disabled>PDF</button>
+    </div>
+  </div>
+  <div class="log-scroll" tabindex="0" role="region" aria-label="Recent simulated production records">
+    <table>
+      <thead><tr><th>Final QR</th><th>Mfg date &amp; time (IST)</th><th>Shift</th><th>Operator name</th><th>Frame ID</th><th>Welding</th><th>Scan result</th></tr></thead>
+      <tbody id="log-rows"><tr><td colspan="7">Waiting for the first scan…</td></tr></tbody>
+    </table>
+  </div>
+  <p>Latest 50 scans · Sample operator names · Shift A 06–14, B 14–22, C 22–06 IST</p>
+</section>
 <footer class="wrap"><div>© Mohd Kamleen</div><div class="social"><a href="https://github.com/mohdkamleen">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/mohd-kamleen-186797195">LinkedIn <span aria-hidden="true">↗</span></a></div><a href="#top">Back to top ↑</a></footer>
 </body></html>
