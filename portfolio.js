@@ -171,7 +171,7 @@ const tour=one('.tour');
 let running=false,frame=0,previous=0,position=0,expected=0,waitUntil=0;
 const filterBar=one('.filters');
 let tabIndex=-1, nextTab=0, remaining=0, passedTabs=false;
-const landmarks=all('#skills,#load-test,#experience,#education,#contact');
+const landmarks=all('#skills,#experience,#load-test,#education,#contact');
 let holdUntil=0;
 const visited=new Set();
 function advancePage(now,delta){
