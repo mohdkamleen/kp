@@ -104,10 +104,10 @@ function selectFilter(btn){
   renderProjects();
   if(mobile.matches){
     // Keep the selected category visible without shifting the page during the tour.
-    const top=btn.offsetTop-3, bottom=top+btn.offsetHeight+6;
-    const current=filterBar.scrollTop;
-    const target=Math.max(bottom-filterBar.clientHeight,Math.min(current,top));
-    if(target!==current)filterBar.scrollTo({top:target,behavior:reduced.matches?'instant':'smooth'});
+    const left=btn.offsetLeft-3, right=left+btn.offsetWidth+6;
+    const current=filterBar.scrollLeft;
+    const target=Math.max(right-filterBar.clientWidth,Math.min(current,left));
+    if(target!==current)filterBar.scrollTo({left:target,behavior:reduced.matches?'instant':'smooth'});
   }
   if(reduced.matches)return;
   const next=btn.getBoundingClientRect();
