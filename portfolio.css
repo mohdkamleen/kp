@@ -108,7 +108,11 @@ footer{flex-wrap:wrap;gap:20px}
   #clock,em{display:none}.social{gap:14px}.meta{flex-wrap:wrap;gap:14px}
   .meta>div:first-child{font-size:11px;gap:5px}
   .heading{gap:12px;margin-bottom:28px}.heading small{font-size:11px;white-space:nowrap}
-  .filters button{font-size:13px;padding:7px 11px}
+  .filters{flex-flow:column nowrap;align-items:stretch;gap:6px;max-height:clamp(152px,25svh,190px);overflow-y:auto;overflow-x:hidden;padding:3px 8px 3px 3px;margin-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--orange) #252525}
+  .filters button{display:flex;align-items:center;justify-content:space-between;flex:none;min-height:46px;border-radius:12px;padding:8px 15px;font-size:14px;font-weight:650}
+  .filters sup{font-size:12px;padding:3px 8px;border-radius:6px;background:#ffffff12}
+  .filters [aria-pressed=true] sup{background:#ff632e;color:#110d0b}
+  .filters button:focus-visible{outline-offset:-3px}
   summary{grid-template-columns:30px 1fr 24px;gap:6px}
   .detail{margin:0}.row{grid-template-columns:1fr;gap:7px;padding:18px 0}
   .lead{font-size:17px}.history .row{gap:12px}.mail{font-size:6.8vw}
